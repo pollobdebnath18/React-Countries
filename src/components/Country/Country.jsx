@@ -1,23 +1,22 @@
 import React, { useState } from "react";
 import "./Country.css";
 
-const Country = ({ country, handleVisitedCount }) => {
+const Country = ({ country, handleVisitedCount, handleCountriesVisited }) => {
   const [visited, setVisited] = useState(false);
   const handleVisited = () => {
-    //sistem 1
+    // sistem 1
     if (visited) {
       setVisited(false);
       handleVisitedCount(false);
+       handleCountriesVisited(country,false);
     } else {
       setVisited(true);
       handleVisitedCount(true);
+       handleCountriesVisited(country,true);
     }
-    // handleVisitedCount();
-
-    //sistem 2
-    // setVisited(visited?false:true);
+    
   };
-  //   console.log(country.flags.flags.png);
+
   return (
     <div className={`country ${visited && "country-visited"}`}>
       <h5>Country Name : {country.name.common}</h5>
