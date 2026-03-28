@@ -1,20 +1,22 @@
 import React, { useState } from "react";
 import "./Country.css";
 
-const Country = ({ country, handleVisitedCount, handleCountriesVisited }) => {
+const Country = ({ country, handleCountriesVisited }) => {
   const [visited, setVisited] = useState(false);
   const handleVisited = () => {
     // sistem 1
     if (visited) {
       setVisited(false);
-      handleVisitedCount(false);
-       handleCountriesVisited(country,false);
+      // handleVisitedCount(false);
+      //  handleCountriesVisited(country);
+      console.log(country);
+      handleCountriesVisited(country);
     } else {
       setVisited(true);
-      handleVisitedCount(true);
-       handleCountriesVisited(country,true);
+      // handleVisitedCount(true);
+      handleCountriesVisited(country);
     }
-    
+    // setVisited(!visited);
   };
 
   return (
